@@ -95,24 +95,17 @@ def short_sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
-def parse_toml_file(path: Path) -> tuple[dict[str, Any] | None, str | None]:
-    raw = path.read_text(encoding="utf-8", errors="replace")
-    if tomllib is not None:
-        try:
-            return tomllib.loads(raw), None
-        except Exception as exc:
-            return None, str(exc)
-
-    # Minimal fallback for Python 3.10: extract [mcp_servers.<name>] headers + enabled flag.
+def parse_toml_fallback(raw: str) -> dict[str, Any]:
+    """Minimal Python 3.10 fallback: extract top-level [mcp_servers.<name>] and enabled flag."""
     data: dict[str, Any] = {"mcp_servers": {}}
     current: str | None = None
     for line in raw.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
-        m = re.match(r"^\[mcp_servers\.([A-Za-z0-9_.\"-]+)\]$", stripped)
+        m = re.match(r'^\[mcp_servers\.(?:"([^"]+)"|([A-Za-z0-9_-]+))\]$', stripped)
         if m:
-            current = m.group(1).strip('"')
+            current = m.group(1) or m.group(2)
             data["mcp_servers"].setdefault(current, {})
             continue
         if stripped.startswith("["):
@@ -121,7 +114,18 @@ def parse_toml_file(path: Path) -> tuple[dict[str, Any] | None, str | None]:
         if current and re.match(r"^enabled\s*=\s*(true|false)\b", stripped):
             val = stripped.split("=", 1)[1].strip().startswith("true")
             data["mcp_servers"][current]["enabled"] = val
-    return data, None
+    return data
+
+
+def parse_toml_file(path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    if tomllib is not None:
+        try:
+            return tomllib.loads(raw), None
+        except Exception as exc:
+            return None, str(exc)
+
+    return parse_toml_fallback(raw), None
 
 
 def audit_instructions(home: Path, repo: Path | None, full_paths: bool) -> dict[str, Any]:

@@ -157,6 +157,24 @@ class AuditTests(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(audit.main(["--home", str(self.home), "--strict", "--json"]), 1)
 
+    def test_toml_fallback_ignores_subtables(self) -> None:
+        raw = (
+            "[mcp_servers.playwright]\n"
+            'command = "npx"\n'
+            "[mcp_servers.playwright.env]\n"
+            'TOKEN = "secret"\n'
+            '[mcp_servers."my.dotted"]\n'
+            "enabled = true\n"
+            "[mcp_servers.disabled_srv]\n"
+            "enabled = false\n"
+        )
+        parsed = audit.parse_toml_fallback(raw)
+        self.assertEqual(
+            set(parsed["mcp_servers"].keys()),
+            {"playwright", "my.dotted", "disabled_srv"},
+        )
+        self.assertIs(parsed["mcp_servers"]["disabled_srv"]["enabled"], False)
+
     def test_claude_project_slug_redaction(self) -> None:
         slug = "-" + self.home.as_posix().lstrip("/").replace("/", "-") + "-myproj"
         mem = self.home / ".claude" / "projects" / slug / "memory" / "notes.md"
