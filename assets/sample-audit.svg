@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="Sample terminal output of agent-hygiene audit.py">
+  <rect width="1120" height="430" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Window chrome -->
+  <rect width="1120" height="42" rx="14" fill="#161b22"/>
+  <rect y="28" width="1120" height="14" fill="#161b22"/>
+  <line x1="0" y1="42" x2="1120" y2="42" stroke="#30363d" stroke-width="1"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+  <text x="560" y="26" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">agent-hygiene — read-only audit (paths redacted, zero secrets)</text>
+
+  <!-- Terminal body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5">
+    <text x="28" y="76" fill="#34d399">$</text>
+    <text x="46" y="76" fill="#e6edf3">python3 skills/agent-hygiene/scripts/audit.py --repo . --strict</text>
+
+    <text x="28" y="114" fill="#79c0ff" font-weight="700"># Agent Hygiene Audit</text>
+    <text x="28" y="142" fill="#8b949e">Errors:</text>
+    <text x="98" y="142" fill="#f85149" font-weight="700">2</text>
+    <text x="132" y="142" fill="#8b949e">Warnings:</text>
+    <text x="220" y="142" fill="#d29922" font-weight="700">4</text>
+    <text x="254" y="142" fill="#8b949e">Global instructions:</text>
+    <text x="444" y="142" fill="#e6edf3">~9,420 est. tokens</text>
+    <text x="634" y="142" fill="#8b949e">MCPs:</text>
+    <text x="688" y="142" fill="#e6edf3">{claude: 9, codex: 11, gemini: 1}</text>
+
+    <line x1="28" y1="162" x2="1092" y2="162" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Row 1 -->
+    <rect x="28" y="178" width="66" height="22" rx="4" fill="#3d171c"/>
+    <text x="61" y="193" text-anchor="middle" fill="#ff7b72" font-size="12" font-weight="700">ERROR</text>
+    <text x="108" y="194" fill="#ffa657">dead_hook_target</text>
+    <text x="348" y="194" fill="#c9d1d9">~/.gemini/config/hooks.json (PreToolUse) → missing ~/bin/old-hook.sh</text>
+
+    <!-- Row 2 -->
+    <rect x="28" y="212" width="66" height="22" rx="4" fill="#3d171c"/>
+    <text x="61" y="227" text-anchor="middle" fill="#ff7b72" font-size="12" font-weight="700">ERROR</text>
+    <text x="108" y="228" fill="#ffa657">managed_block_drift</text>
+    <text x="348" y="228" fill="#c9d1d9">POLICY differs: 9a4c1b (CLAUDE.md) vs 3f8e02 (AGENTS.md)</text>
+
+    <!-- Row 3 -->
+    <rect x="28" y="246" width="66" height="22" rx="4" fill="#332611"/>
+    <text x="61" y="261" text-anchor="middle" fill="#e3b341" font-size="12" font-weight="700">WARN</text>
+    <text x="108" y="262" fill="#79c0ff">overlapping_mcp_category</text>
+    <text x="348" y="262" fill="#c9d1d9">claude:browser/gui → playwright, chrome-devtools, computer-use</text>
+
+    <!-- Row 4 -->
+    <rect x="28" y="280" width="66" height="22" rx="4" fill="#332611"/>
+    <text x="61" y="295" text-anchor="middle" fill="#e3b341" font-size="12" font-weight="700">WARN</text>
+    <text x="108" y="296" fill="#79c0ff">hub_subskill_double_mount</text>
+    <text x="348" y="296" fill="#c9d1d9">codex:design-hub → sub-skills also mounted top-level (4)</text>
+
+    <!-- Row 5 -->
+    <rect x="28" y="314" width="66" height="22" rx="4" fill="#332611"/>
+    <text x="61" y="329" text-anchor="middle" fill="#e3b341" font-size="12" font-weight="700">WARN</text>
+    <text x="108" y="330" fill="#79c0ff">high_global_mcp_count</text>
+    <text x="348" y="330" fill="#c9d1d9">11 global MCP servers enabled in codex (move niche tools to profiles)</text>
+
+    <!-- Row 6 -->
+    <rect x="28" y="348" width="66" height="22" rx="4" fill="#332611"/>
+    <text x="61" y="363" text-anchor="middle" fill="#e3b341" font-size="12" font-weight="700">WARN</text>
+    <text x="108" y="364" fill="#79c0ff">memory_bloat</text>
+    <text x="348" y="364" fill="#c9d1d9">~/.codex/memories → 312 files (640.2 KB), review for stale paths</text>
+
+    <line x1="28" y1="386" x2="1092" y2="386" stroke="#21262d" stroke-width="1"/>
+    <text x="28" y="410" fill="#8b949e">Exit code:</text>
+    <text x="118" y="410" fill="#ff7b72" font-weight="700">1</text>
+    <text x="144" y="410" fill="#8b949e">(--strict failed on 2 errors · run backup.py before applying Tier 1–2 fixes)</text>
+  </g>
+</svg>

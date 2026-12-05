@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="agent-hygiene — Audit context bloat, config drift, dead hooks and MCP sprawl across coding-agent harnesses">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1017"/>
+      <stop offset="55%" stop-color="#0f1724"/>
+      <stop offset="100%" stop-color="#0a131c"/>
+    </linearGradient>
+    <linearGradient id="accent-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg-dark)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid-dark)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle top glow bar -->
+  <rect x="48" y="36" width="1104" height="3" rx="1.5" fill="url(#accent-dark)" opacity="0.85"/>
+
+  <!-- Emblem -->
+  <g transform="translate(64, 92)">
+    <rect width="112" height="112" rx="22" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <rect x="16" y="20" width="80" height="14" rx="4" fill="#1e293b"/>
+    <circle cx="26" cy="27" r="3" fill="#f87171"/>
+    <circle cx="37" cy="27" r="3" fill="#fbbf24"/>
+    <circle cx="48" cy="27" r="3" fill="#34d399"/>
+    <path d="M 26 56 L 42 68 L 26 80" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 52 78 L 64 88 L 86 54" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="208" y="142" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="54" font-weight="700" letter-spacing="-1.2">agent-hygiene</text>
+  <text x="210" y="184" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Audit context bloat, config drift, dead hooks &amp; MCP sprawl across coding agents.</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(208, 214)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="144" height="34" rx="17" fill="#0c2a3a" stroke="#0284c7" stroke-width="1"/>
+    <text x="72" y="22" text-anchor="middle" fill="#7dd3fc">Read-Only CLI</text>
+
+    <rect x="158" y="0" width="166" height="34" rx="17" fill="#0b2c24" stroke="#059669" stroke-width="1"/>
+    <text x="241" y="22" text-anchor="middle" fill="#6ee7b7">Zero Dependencies</text>
+
+    <rect x="338" y="0" width="150" height="34" rx="17" fill="#231c3d" stroke="#7c3aed" stroke-width="1"/>
+    <text x="413" y="22" text-anchor="middle" fill="#c4b5fd">0600 Rollback</text>
+
+    <rect x="502" y="0" width="186" height="34" rx="17" fill="#291e12" stroke="#d97706" stroke-width="1"/>
+    <text x="595" y="22" text-anchor="middle" fill="#fcd34d">3-Way A/B Protocol</text>
+
+    <rect x="702" y="0" width="176" height="34" rx="17" fill="#172033" stroke="#475569" stroke-width="1"/>
+    <text x="790" y="22" text-anchor="middle" fill="#cbd5e1">On-Demand Skill</text>
+  </g>
+</svg>
